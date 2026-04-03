@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "../../utils/cn";
 
-export function Card({ className, children, ...props }) {
+export function Card({ className, children, showRing = true, ...props }) {
   return (
     <div
       className={cn(
@@ -10,7 +10,9 @@ export function Card({ className, children, ...props }) {
       )}
       {...props}
     >
-      <div className="lighting-ring opacity-55 transition duration-300 group-hover:opacity-100" />
+      {showRing ? (
+        <div className="lighting-ring opacity-55 transition duration-300 group-hover:opacity-100" />
+      ) : null}
       <div className="relative z-10">{children}</div>
     </div>
   );

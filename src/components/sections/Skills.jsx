@@ -42,7 +42,7 @@ export function Skills() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ delay: groupIndex * 0.08, duration: 0.4 }}
             >
-              <Card className="h-full">
+              <Card showRing={false} className="skills-card h-full">
                 <CardHeader>
                   <CardTitle>{group.title}</CardTitle>
                 </CardHeader>
