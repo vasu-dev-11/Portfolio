@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 226 56% 8%;
+    --foreground: 210 36% 96%;
+    --card: 226 46% 11%;
+    --card-foreground: 210 36% 96%;
+    --popover: 226 46% 11%;
+    --popover-foreground: 210 36% 96%;
+    --primary: 212 97% 82%;
+    --primary-foreground: 224 54% 8%;
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 210 36% 96%;
+    --muted: 224 22% 18%;
+    --muted-foreground: 216 18% 70%;
+    --accent: 224 28% 20%;
+    --accent-foreground: 210 36% 96%;
+    --destructive: 0 68% 45%;
+    --destructive-foreground: 210 36% 96%;
+    --border: 223 28% 24%;
+    --input: 223 28% 24%;
+    --ring: 210 92% 74%;
+    --radius: 1rem;
+
+    --ambient-base: #080d22;
+    --ambient-elevated: #0f1734;
+    --ambient-glow-a: rgba(96, 165, 250, 0.2);
+    --ambient-glow-b: rgba(59, 130, 246, 0.22);
+    --ambient-glow-c: rgba(167, 139, 250, 0.17);
+  }
+
+  body.theme-dawn {
+    --background: 230 42% 10%;
+    --foreground: 210 32% 95%;
+    --card: 230 38% 13%;
+    --card-foreground: 210 32% 95%;
+    --popover: 230 38% 13%;
+    --popover-foreground: 210 32% 95%;
+    --primary: 200 96% 82%;
+    --primary-foreground: 228 46% 10%;
+    --secondary: 227 24% 19%;
+    --secondary-foreground: 210 32% 95%;
+    --muted: 227 24% 19%;
+    --muted-foreground: 217 20% 72%;
+    --accent: 227 24% 19%;
+    --accent-foreground: 210 32% 95%;
+    --border: 227 23% 27%;
+    --input: 227 23% 27%;
+
+    --ambient-base: #0b1129;
+    --ambient-elevated: #141c3d;
+    --ambient-glow-a: rgba(104, 211, 255, 0.2);
+    --ambient-glow-b: rgba(96, 165, 250, 0.24);
+    --ambient-glow-c: rgba(147, 197, 253, 0.18);
+  }
+
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(113, 163, 255, 0.7) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(123, 172, 255, 0.8), rgba(129, 140, 248, 0.8));
+    border-radius: 999px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: theme("fontFamily.sans");
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    display: block;
+    background-color: var(--ambient-base);
+    background-image:
+      radial-gradient(circle at 12% 14%, var(--ambient-glow-a), transparent 38%),
+      radial-gradient(circle at 86% 10%, var(--ambient-glow-b), transparent 42%),
+      radial-gradient(circle at 44% 82%, var(--ambient-glow-c), transparent 45%);
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    a,
+    button,
+    [role="button"] {
+      cursor: pointer;
+    }
+  }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.section-padding {
+  @apply py-20 md:py-28;
+}
+
+.section-heading {
+  @apply text-balance font-display text-3xl leading-tight text-slate-50 sm:text-4xl lg:text-5xl;
+}
+
+.glass-card {
+  @apply rounded-3xl border border-white/10 bg-slate-900/45 shadow-soft-glass backdrop-blur-xl;
+}
+
+.gradient-text {
+  background: linear-gradient(118deg, #c4dcff 0%, #8ac7ff 42%, #ac91ff 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lighting-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(147, 197, 253, 0.25), rgba(129, 140, 248, 0.08), rgba(96, 165, 250, 0.24));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  padding: 1px;
+}
+
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-right: 0.28ch;
+}
+
+.reveal-word > span {
+  display: inline-block;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.command-kbd {
+  @apply inline-flex items-center rounded-md border border-slate-700/80 bg-slate-900/80 px-1.5 py-0.5 text-[11px] text-slate-300;
+}
